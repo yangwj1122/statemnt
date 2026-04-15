@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: performance-commission
+  datasource:
+    # 库名 statement；账号与面板一致。生产环境建议用环境变量覆盖密码：STATEMENT_DB_PASSWORD
+    url: jdbc:mysql://localhost:3306/statement?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: statement
+    password: ${STATEMENT_DB_PASSWORD:sS7T3xmsskJ7xrep}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 32
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.bairuihe: INFO
+    # 排查提成计算时改为 DEBUG，会打印每行订单的中间金额与规则命中情况
+    com.bairuihe.commission.service.MonthlyCommissionGenerateService: DEBUG
